@@ -1,0 +1,21 @@
+# Service Port Conflict Auditor
+
+> Detect overlapping declared TCP and UDP listener port ranges within the same modeled host and binding scope.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Listener IDs, host labels, protocol, IPv4 or IPv6 family, wildcard or explicit symbolic address label and inclusive port range.
+- Output: Pairs with overlapping port ranges and binding scopes, protocol, family and intersection; overall conflict flag.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Conservative symbolic model only. Addresses are caller-normalized labels, not actual IP parsing. IPv4 and IPv6 are independent; dual-stack wildcard interaction, socket reuse, namespaces and OS-specific bind semantics are outside scope. No listening sockets or port scans.
